@@ -1,0 +1,11 @@
+# Start fish for interactive SSH/serial logins only, with fallbacks
+FISH=/opt/bin/fish
+case $- in
+  *i*)
+    if [ -t 0 ] && [ -z "$NOFISH" ] && [ ! -e "$HOME/.nofish" ] \
+       && [ -x "$FISH" ] && "$FISH" -c true >/dev/null 2>&1; then
+      [ -r /opt/etc/profile ] && . /opt/etc/profile
+      SHELL=$FISH exec "$FISH" -l
+    fi
+    ;;
+esac
